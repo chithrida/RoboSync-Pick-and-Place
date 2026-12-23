@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "author": "CHITHRIDA M P",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-mini", "id": "bb1", "top": -251, "left": 285.6, "attrs": {} },
+    { "type": "wokwi-breadboard-mini", "id": "bb2", "top": 305.8, "left": 784.8, "attrs": {} },
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 144.83,
+      "left": 133.42,
+      "attrs": {}
+    },
+    { "type": "wokwi-a4988", "id": "drv1", "top": -62.4, "left": 446.4, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "drv2", "top": 43.2, "left": 465.6, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "drv3", "top": 177.6, "left": 475.2, "attrs": {} },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -341.99,
+      "left": 643.63,
+      "attrs": { "size": "17" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper2",
+      "top": -332.39,
+      "left": 845.23,
+      "attrs": { "size": "17" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper3",
+      "top": -101.99,
+      "left": 1104.43,
+      "attrs": { "size": "17" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -70,
+      "left": 194.8,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 553.4,
+      "left": 499.2,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 380.6,
+      "left": 480,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": 467,
+      "left": 489.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": 484.4, "left": 271.9, "attrs": {} }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "nucleo:D6", "drv3:STEP", "green", [ "h93.65", "v-19.2" ] ],
+    [ "drv3:DIR", "nucleo:D7", "green", [ "h-28.8", "v-19.2" ] ],
+    [ "nucleo:D9", "drv2:DIR", "green", [ "h93.65", "v-67.2" ] ],
+    [ "nucleo:D8", "drv2:STEP", "green", [ "h74.45", "v-86.4" ] ],
+    [ "nucleo:D10", "drv1:STEP", "green", [ "h64.85", "v-182.4", "h48" ] ],
+    [ "nucleo:D11", "drv1:DIR", "green", [ "h55.25", "v-153.6" ] ],
+    [ "servo1:PWM", "nucleo:D12", "green", [ "h19.2", "v-0.2", "h9.6", "v249.6" ] ],
+    [ "nucleo:GND.2", "servo1:GND", "black", [ "h-57.6", "v-192", "h288", "v9.6" ] ],
+    [ "nucleo:5V.2", "servo1:V+", "red", [ "h-114.75", "v-220.8", "h336", "v-48" ] ],
+    [ "nucleo:D2", "btn2:1.l", "green", [ "h55.25", "v9.6" ] ],
+    [ "btn2:2.r", "nucleo:GND.9", "green", [ "h29", "v-28.6" ] ],
+    [ "nucleo:D3", "btn3:1.l", "green", [ "h93.65", "v9.6" ] ],
+    [ "btn3:2.r", "nucleo:GND.9", "green", [ "h57.8", "v-211", "h-19.2" ] ],
+    [ "nucleo:D4", "btn1:1.l", "green", [ "h112.85", "v172.8" ] ],
+    [ "btn1:2.r", "nucleo:GND.9", "green", [ "h86.6", "v-19" ] ],
+    [ "sw1:2", "nucleo:D5", "green", [ "v38.4", "h115.3", "v-163.2" ] ],
+    [ "drv1:2B", "stepper1:A-", "green", [ "h0" ] ],
+    [ "drv1:2A", "stepper1:A+", "green", [ "h0" ] ],
+    [ "drv1:1A", "stepper1:B+", "green", [ "h0" ] ],
+    [ "drv1:1B", "stepper1:B-", "green", [ "h0" ] ],
+    [ "drv2:2B", "stepper2:A-", "green", [ "h0" ] ],
+    [ "drv2:2A", "stepper2:A+", "green", [ "h0" ] ],
+    [ "drv2:1A", "stepper2:B+", "green", [ "h0" ] ],
+    [ "drv2:1B", "stepper2:B-", "green", [ "h0" ] ],
+    [ "drv3:2B", "stepper3:A-", "green", [ "h0" ] ],
+    [ "drv3:2A", "stepper3:A+", "green", [ "h0" ] ],
+    [ "drv3:1A", "stepper3:B+", "green", [ "h422.55", "v-67.12" ] ],
+    [ "drv3:1B", "stepper3:B-", "green", [ "h0" ] ],
+    [ "drv1:VMOT", "bb1:17b.j", "green", [ "h28.95", "v-76.72", "h-76.8" ] ],
+    [ "bb1:17b.i", "drv2:VMOT", "green", [ "v0", "h105.6", "v192" ] ],
+    [ "drv3:VMOT", "bb1:17b.h", "green", [ "h57.75", "v-345.52" ] ],
+    [ "sw1:1", "bb2:1t.d", "green", [ "v86.4", "h422.4", "v-259.2" ] ],
+    [ "nucleo:GND.2", "bb2:1t.e", "black", [ "h-28.8", "v345.6", "h624", "v-278.4" ] ],
+    [ "nucleo:5V.2", "bb1:17b.g", "red", [ "h-201.15", "v-451.2", "h278.4", "v-134.4" ] ],
+    [ "drv3:GND.1", "bb2:1t.c", "black", [ "v28.88", "h230.55", "v57.6" ] ],
+    [ "drv2:GND.1", "bb2:1t.b", "black", [ "v48.08", "h249.75", "v153.6" ] ],
+    [ "bb2:1t.a", "drv1:GND.1", "black", [ "v0" ] ],
+    [ "drv1:ENABLE", "drv1:GND.2", "green", [ "h0" ] ],
+    [ "drv2:ENABLE", "drv2:GND.2", "green", [ "h0", "v-19.2", "h105.6", "v28.8" ] ],
+    [ "drv3:ENABLE", "drv3:GND.2", "green", [ "h0", "v-9.6", "h86.4", "v19.2" ] ],
+    [ "drv1:SLEEP", "drv1:RESET", "green", [ "h0" ] ],
+    [ "drv2:SLEEP", "drv2:RESET", "green", [ "h0" ] ],
+    [ "drv3:SLEEP", "drv3:RESET", "green", [ "h0" ] ],
+    [ "nucleo:3V3.2", "bb2:17b.j", "red", [ "h-95.55", "v355.2", "h9.6" ] ],
+    [ "drv3:VDD", "bb2:17b.i", "green", [ "h451.35", "v163.28" ] ],
+    [ "drv2:VDD", "bb2:17b.h", "green", [ "h528.15", "v48.08" ] ],
+    [ "drv1:VDD", "bb2:17b.g", "green", [ "h403.35", "v278.48", "h105.6", "v105.6" ] ]
+  ],
+  "dependencies": {}
+}
